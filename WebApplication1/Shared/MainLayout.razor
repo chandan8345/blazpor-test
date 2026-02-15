@@ -1,0 +1,36 @@
+﻿@inherits LayoutComponentBase
+@inject IJSRuntime JS
+
+<div class="layout-wrapper layout-content-navbar">
+    <div class="layout-container">
+        <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+            <SideBarMenu />
+        </aside>
+        @Body
+    </div>
+
+    <!-- Overlay -->
+    <div class="layout-overlay layout-menu-toggle"></div>
+</div>
+
+@code { private bool _initialized;
+
+            protected override async Task OnAfterRenderAsync(bool firstRender)
+            {
+                if (!_initialized)
+                {
+                    _initialized = true;
+
+                    // Wait to ensure sidebar DOM is fully rendered
+                    await Task.Delay(200);
+
+                    // Call Materio init
+                    await JS.InvokeVoidAsync("initMaterio");
+                }
+            }
+
+            // Optional: Call this if your sidebar content changes dynamically
+            public async Task RefreshMenuAsync()
+            {
+                await JS.InvokeVoidAsync("initMaterio");
+            } }
